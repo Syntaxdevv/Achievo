@@ -12,7 +12,12 @@ type TurnstileOptions = {
   theme: "light";
   callback: (token: string) => void;
   "expired-callback": () => void;
-  "error-callback": () => void;
+  "error-callback": (errorCode: string) => void;
+};
+
+type TurnstileVerificationResult = {
+  success?: boolean;
+  message?: string;
 };
 
 declare global {
@@ -26,6 +31,7 @@ declare global {
 }
 
 const SCRIPT_ID = "cloudflare-turnstile-script";
+
 const SCRIPT_URL =
   "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
@@ -49,30 +55,26 @@ function loadTurnstileScript(): Promise<void> {
       script.src = SCRIPT_URL;
       script.async = true;
       script.defer = true;
+
       document.head.appendChild(script);
     }
 
-    script.addEventListener(
-      "load",
-      () => {
-        if (window.turnstile) {
-          resolve();
-        } else {
-          turnstileScriptPromise = null;
-          reject(new Error("Turnstile failed to initialize."));
-        }
-      },
-      { once: true },
-    );
-
-    script.addEventListener(
-      "error",
-      () => {
+    const handleLoad = () => {
+      if (window.turnstile) {
+        resolve();
+      } else {
         turnstileScriptPromise = null;
-        reject(new Error("Unable to load Cloudflare Turnstile."));
-      },
-      { once: true },
-    );
+        reject(new Error("Turnstile failed to initialize."));
+      }
+    };
+
+    const handleError = () => {
+      turnstileScriptPromise = null;
+      reject(new Error("Unable to load Cloudflare Turnstile."));
+    };
+
+    script.addEventListener("load", handleLoad, { once: true });
+    script.addEventListener("error", handleError, { once: true });
   });
 
   return turnstileScriptPromise;
@@ -110,25 +112,31 @@ export default function ExportCaptcha({
 
       const responseText = await response.text();
 
-      let result: {
-        success?: boolean;
-        message?: string;
-      };
+      let result: TurnstileVerificationResult;
 
       try {
         result = JSON.parse(responseText);
       } catch {
+        console.error("[Turnstile] Invalid server response:", responseText);
+
         throw new Error(
           "The server returned an invalid response. Please try again.",
         );
       }
 
       if (!response.ok || !result.success) {
+        console.error("[Turnstile] Verification rejected:", {
+          status: response.status,
+          message: result.message,
+        });
+
         throw new Error(result.message || "Security verification failed.");
       }
 
       onVerified();
     } catch (err) {
+      console.error("[Turnstile] Verification request error:", err);
+
       setError(
         err instanceof Error
           ? err.message
@@ -144,7 +152,9 @@ export default function ExportCaptcha({
   };
 
   useEffect(() => {
-    if (!siteKey || !containerRef.current) return;
+    if (!siteKey || !containerRef.current) {
+      return;
+    }
 
     let cancelled = false;
 
@@ -167,12 +177,16 @@ export default function ExportCaptcha({
             setError("Verification expired. Please verify again.");
           },
 
-          "error-callback": () => {
-            setError("Verification failed to load. Please try again.");
+          "error-callback": (errorCode) => {
+            console.error("[Turnstile] Error code:", errorCode);
+
+            setError(`Verification failed. Error code: ${errorCode}`);
           },
         });
       })
-      .catch(() => {
+      .catch((err) => {
+        console.error("[Turnstile] Script loading error:", err);
+
         if (!cancelled) {
           setError(
             "Unable to load Cloudflare Turnstile. Please refresh and try again.",
@@ -204,7 +218,8 @@ export default function ExportCaptcha({
 
           <button
             onClick={onCancel}
-            className="mt-5 w-full bg-[#17243A] px-4 py-3 text-sm font-semibold text-white" >
+            className="mt-5 w-full bg-[#17243A] px-4 py-3 text-sm font-semibold text-white"
+          >
             Close
           </button>
         </div>
