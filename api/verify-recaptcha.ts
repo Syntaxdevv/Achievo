@@ -1,1 +1,1 @@
-export { default } from "../functions/verify-recaptcha";
+export { default } from "../functions/verify-turnstile";

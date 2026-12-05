@@ -1,4 +1,3 @@
-
 import { Code2 } from "lucide-react";
 import Section from "../shared/EditorSection";
 import TextArea from "../shared/TextArea";

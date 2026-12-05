@@ -1,4 +1,3 @@
-
 import type { ResumeExperience } from "../../../types/resume";
 import BulletList from "../shared/BulletList";
 
@@ -19,15 +18,13 @@ export default function ExperienceList({
             <div className="min-w-0 text-left">
               <h4
                 className="text-left font-bold leading-snug text-gray-900"
-                style={{ fontSize: `${10.5 * fontScale}px` }}
-              >
+                style={{ fontSize: `${10.5 * fontScale}px` }} >
                 {item.role || "Position"}
               </h4>
 
               <p
                 className="mt-0.5 text-left font-medium text-gray-700"
-                style={{ fontSize: `${9.5 * fontScale}px` }}
-              >
+                style={{ fontSize: `${9.5 * fontScale}px` }}>
                 {item.company}
                 {item.location ? ` · ${item.location}` : ""}
               </p>
@@ -53,8 +50,7 @@ export default function ExperienceList({
           {item.description && (
             <p
               className="mt-1.5 text-left leading-[1.55] text-gray-700"
-              style={{ fontSize: `${9.5 * fontScale}px` }}
-            >
+              style={{ fontSize: `${9.5 * fontScale}px` }}>
               {item.description}
             </p>
           )}

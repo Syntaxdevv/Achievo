@@ -15,16 +15,14 @@ export default function AchievementsSection({
         <div key={index}>
           <h4
             className="text-left font-bold leading-snug text-gray-900"
-            style={{ fontSize: `${10 * fontScale}px` }}
-          >
+            style={{ fontSize: `${10 * fontScale}px` }}>
             {item.title || "Achievement"}
           </h4>
 
           {item.organization && (
             <p
               className="mt-0.5 text-left text-gray-700"
-              style={{ fontSize: `${9 * fontScale}px` }}
-            >
+              style={{ fontSize: `${9 * fontScale}px` }}>
               {item.organization}
             </p>
           )}
@@ -32,8 +30,7 @@ export default function AchievementsSection({
           {item.date && (
             <p
               className="mt-0.5 text-left text-gray-500"
-              style={{ fontSize: `${8.5 * fontScale}px` }}
-            >
+              style={{ fontSize: `${8.5 * fontScale}px` }}>
               {item.date}
             </p>
           )}

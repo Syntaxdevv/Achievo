@@ -1,4 +1,3 @@
-
 import { BriefcaseBusiness } from "lucide-react";
 import type { ResumeExperience } from "../../../types/resume";
 import Section from "../shared/EditorSection";
@@ -15,10 +14,7 @@ type WorkExperienceProps = {
     field: keyof ResumeExperience,
     value: string,
   ) => void;
-  addEntry: (
-    section: "experiences",
-    entry: ResumeExperience,
-  ) => void;
+  addEntry: (section: "experiences", entry: ResumeExperience) => void;
   removeEntry: (section: "experiences", index: number) => void;
 };
 
@@ -90,7 +86,9 @@ export default function WorkExperience({
             <Field
               label="Start Date"
               value={experience.startDate}
-              onChange={(v) => updateEntry("experiences", index, "startDate", v)}
+              onChange={(v) =>
+                updateEntry("experiences", index, "startDate", v)
+              }
               placeholder="e.g. January 2024"
             />
 

@@ -8,30 +8,48 @@ const PORT = 3001;
 
 app.use(express.json({ limit: "10kb" }));
 
-app.post("/api/verify-recaptcha", async (req, res) => {
+type TurnstileVerification = {
+  success: boolean;
+  hostname?: string;
+  action?: string;
+  "error-codes"?: string[];
+};
+
+app.post("/api/verify-turnstile", async (req, res) => {
   try {
-    const { token } = req.body;
+    const { token } = req.body ?? {};
 
-    const secretKey = process.env.RECAPTCHA_SECRET_KEY;
+    const secretKey = process.env.TURNSTILE_SECRET_KEY;
 
-    if (!secretKey) {
-      console.error("reCAPTCHA secret key is missing.");
+    const allowedHostnames = (
+      process.env.TURNSTILE_HOSTNAMES ?? ""
+    )
+      .split(",")
+      .map((hostname) => hostname.trim().toLowerCase())
+      .filter(Boolean);
+
+    if (!secretKey || allowedHostnames.length === 0) {
+      console.error("Turnstile configuration is missing.");
 
       return res.status(500).json({
         success: false,
-        message: "Server configuration error.",
+        message: "Server security configuration error.",
       });
     }
 
-    if (!token || typeof token !== "string") {
+    if (
+      !token ||
+      typeof token !== "string" ||
+      token.length > 2048
+    ) {
       return res.status(400).json({
         success: false,
-        message: "CAPTCHA token is required.",
+        message: "A valid security token is required.",
       });
     }
 
     const response = await fetch(
-      "https://www.google.com/recaptcha/api/siteverify",
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
       {
         method: "POST",
         headers: {
@@ -47,29 +65,50 @@ app.post("/api/verify-recaptcha", async (req, res) => {
     if (!response.ok) {
       return res.status(502).json({
         success: false,
-        message: "Unable to contact reCAPTCHA verification service.",
+        message: "Unable to contact Cloudflare verification.",
       });
     }
 
-    const verification = await response.json();
+    const verification =
+      (await response.json()) as TurnstileVerification;
 
     if (!verification.success) {
       return res.status(400).json({
         success: false,
-        message: "CAPTCHA verification failed.",
+        message: "Security verification failed. Please try again.",
+      });
+    }
+
+    const verifiedHostname =
+      verification.hostname?.toLowerCase();
+
+    if (
+      !verifiedHostname ||
+      !allowedHostnames.includes(verifiedHostname)
+    ) {
+      return res.status(403).json({
+        success: false,
+        message: "Verification hostname mismatch.",
+      });
+    }
+
+    if (verification.action !== "resume_export") {
+      return res.status(403).json({
+        success: false,
+        message: "Verification action mismatch.",
       });
     }
 
     return res.status(200).json({
       success: true,
-      message: "CAPTCHA verification successful.",
+      message: "Security verification successful.",
     });
   } catch (error) {
-    console.error("reCAPTCHA verification error:", error);
+    console.error("Turnstile verification error:", error);
 
     return res.status(500).json({
       success: false,
-      message: "An unexpected verification error occurred.",
+      message: "Unexpected verification error.",
     });
   }
 });

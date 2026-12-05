@@ -1,5 +1,4 @@
-import { useRef, useState } from "react";
-import ReCAPTCHA from "react-google-recaptcha";
+import { useEffect, useRef, useState } from "react";
 import { ShieldCheck, X } from "lucide-react";
 
 type ExportCaptchaProps = {
@@ -7,19 +6,93 @@ type ExportCaptchaProps = {
   onCancel: () => void;
 };
 
+type TurnstileOptions = {
+  sitekey: string;
+  action: string;
+  theme: "light";
+  callback: (token: string) => void;
+  "expired-callback": () => void;
+  "error-callback": () => void;
+};
+
+declare global {
+  interface Window {
+    turnstile?: {
+      render: (container: HTMLElement, options: TurnstileOptions) => string;
+      reset: (widgetId?: string) => void;
+      remove: (widgetId: string) => void;
+    };
+  }
+}
+
+const SCRIPT_ID = "cloudflare-turnstile-script";
+const SCRIPT_URL =
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+
+let turnstileScriptPromise: Promise<void> | null = null;
+
+function loadTurnstileScript(): Promise<void> {
+  if (window.turnstile) {
+    return Promise.resolve();
+  }
+
+  if (turnstileScriptPromise) {
+    return turnstileScriptPromise;
+  }
+
+  turnstileScriptPromise = new Promise((resolve, reject) => {
+    let script = document.getElementById(SCRIPT_ID) as HTMLScriptElement | null;
+
+    if (!script) {
+      script = document.createElement("script");
+      script.id = SCRIPT_ID;
+      script.src = SCRIPT_URL;
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
+    script.addEventListener(
+      "load",
+      () => {
+        if (window.turnstile) {
+          resolve();
+        } else {
+          turnstileScriptPromise = null;
+          reject(new Error("Turnstile failed to initialize."));
+        }
+      },
+      { once: true },
+    );
+
+    script.addEventListener(
+      "error",
+      () => {
+        turnstileScriptPromise = null;
+        reject(new Error("Unable to load Cloudflare Turnstile."));
+      },
+      { once: true },
+    );
+  });
+
+  return turnstileScriptPromise;
+}
+
 export default function ExportCaptcha({
   onVerified,
   onCancel,
 }: ExportCaptchaProps) {
-  const captchaRef = useRef<ReCAPTCHA>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const widgetIdRef = useRef<string | null>(null);
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+  const siteKey = import.meta.env.VITE_TURNSTILE_SITE_KEY;
 
-  const handleVerification = async (token: string | null) => {
+  const handleVerification = async (token: string) => {
     if (!token) {
-      setError("Please complete the CAPTCHA verification.");
+      setError("Please complete the security verification.");
       return;
     }
 
@@ -27,7 +100,7 @@ export default function ExportCaptcha({
     setError("");
 
     try {
-      const response = await fetch("/api/verify-recaptcha", {
+      const response = await fetch("/api/verify-turnstile", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -35,10 +108,23 @@ export default function ExportCaptcha({
         body: JSON.stringify({ token }),
       });
 
-      const result = await response.json();
+      const responseText = await response.text();
+
+      let result: {
+        success?: boolean;
+        message?: string;
+      };
+
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(
+          "The server returned an invalid response. Please try again.",
+        );
+      }
 
       if (!response.ok || !result.success) {
-        throw new Error(result.message || "Verification failed.");
+        throw new Error(result.message || "Security verification failed.");
       }
 
       onVerified();
@@ -46,29 +132,79 @@ export default function ExportCaptcha({
       setError(
         err instanceof Error
           ? err.message
-          : "Unable to verify CAPTCHA. Please try again.",
+          : "Unable to verify your request. Please try again.",
       );
 
-      captchaRef.current?.reset();
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.reset(widgetIdRef.current);
+      }
     } finally {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    if (!siteKey || !containerRef.current) return;
+
+    let cancelled = false;
+
+    loadTurnstileScript()
+      .then(() => {
+        if (cancelled || !containerRef.current || !window.turnstile) {
+          return;
+        }
+
+        widgetIdRef.current = window.turnstile.render(containerRef.current, {
+          sitekey: siteKey,
+          action: "resume_export",
+          theme: "light",
+
+          callback: (token) => {
+            void handleVerification(token);
+          },
+
+          "expired-callback": () => {
+            setError("Verification expired. Please verify again.");
+          },
+
+          "error-callback": () => {
+            setError("Verification failed to load. Please try again.");
+          },
+        });
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setError(
+            "Unable to load Cloudflare Turnstile. Please refresh and try again.",
+          );
+        }
+      });
+
+    return () => {
+      cancelled = true;
+
+      if (widgetIdRef.current && window.turnstile) {
+        window.turnstile.remove(widgetIdRef.current);
+        widgetIdRef.current = null;
+      }
+    };
+  }, [siteKey]);
 
   if (!siteKey) {
     return (
       <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#17243A]/50 p-4">
         <div className="w-full max-w-md bg-white p-6 shadow-xl">
           <p className="text-sm font-semibold text-[#A92338]">
-            CAPTCHA configuration missing
+            Security configuration missing
           </p>
+
           <p className="mt-2 text-sm text-[#737B85]">
-            Please check your reCAPTCHA site key configuration.
+            Please check your Cloudflare Turnstile site key configuration.
           </p>
+
           <button
             onClick={onCancel}
-            className="mt-5 w-full bg-[#17243A] px-4 py-3 text-sm font-semibold text-white"
-          >
+            className="mt-5 w-full bg-[#17243A] px-4 py-3 text-sm font-semibold text-white" >
             Close
           </button>
         </div>
@@ -89,6 +225,7 @@ export default function ExportCaptcha({
               <h2 className="text-lg font-bold text-[#17243A]">
                 Security Verification
               </h2>
+
               <p className="mt-0.5 text-xs text-[#737B85]">
                 Verify before exporting your resume.
               </p>
@@ -98,22 +235,15 @@ export default function ExportCaptcha({
           <button
             onClick={onCancel}
             disabled={loading}
-            className="text-[#737B85] transition hover:text-[#17243A]"
-            aria-label="Close verification">
+            className="text-[#737B85] transition hover:text-[#17243A] disabled:opacity-50"
+            aria-label="Close verification"
+          >
             <X size={20} />
           </button>
         </div>
 
-        <div className="my-6 flex justify-center">
-          <ReCAPTCHA
-            ref={captchaRef}
-            sitekey={siteKey}
-            onChange={handleVerification}
-            onExpired={() => setError("CAPTCHA expired. Please verify again.")}
-            onErrored={() =>
-              setError("CAPTCHA failed to load. Please refresh and try again.")
-            }
-          />
+        <div className="my-6 flex min-h-[65px] justify-center">
+          <div ref={containerRef} />
         </div>
 
         {error && (
