@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -17,7 +17,7 @@
 }
 
 html {
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -27,7 +27,7 @@ body {
   min-height: 100vh;
   background: #F6F0E8;
   color: #172033;
-  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
   font-weight: 400;
 }
 
@@ -57,22 +57,33 @@ b {
   background: #244A73;
 }
 
-/* Improve font rendering on mobile devices */
+/* Consistent typography on real mobile devices */
 @media (max-width: 639px) {
   body {
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
   }
 
-  strong,
-  b,
+  .font-medium {
+    font-weight: 500;
+  }
+
   .font-semibold {
-    font-weight: 600 !important;
+    font-weight: 600;
   }
 
   .font-bold,
+  strong,
+  b {
+    font-weight: 700;
+  }
+
   .font-extrabold {
-    font-weight: 700 !important;
+    font-weight: 800;
+  }
+
+  .font-black {
+    font-weight: 900;
   }
 }
 
