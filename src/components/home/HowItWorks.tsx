@@ -51,15 +51,15 @@ export default function HowItWorks() {
     >
       <div className="relative mx-auto max-w-6xl">
         <Reveal className="mb-20 text-center">
-          <span className="mb-4 inline-block text-sm font-bold uppercase tracking-[0.22em] text-[#994B32]">
+          <span className="mb-4 inline-block text-sm font-bold uppercase tracking-[0.22em] text-[#244A73]">
             How it works
           </span>
 
-          <h2 className="font-heading text-3xl font-bold tracking-tight text-[#3B302B] sm:text-4xl">
+          <h2 className="font-heading text-3xl font-bold tracking-tight text-[#172033] sm:text-4xl">
             Three steps to your next opportunity.
           </h2>
 
-          <p className="mx-auto mt-4 max-w-xl text-base font-semibold leading-8 text-[#82766F]">
+          <p className="mx-auto mt-4 max-w-xl text-base font-semibold leading-8 text-[#64748B]">
             Create a professional resume with a simple process designed to help
             you move forward with confidence.
           </p>
@@ -74,7 +74,7 @@ export default function HowItWorks() {
               duration: reduceMotion ? 0 : 1.5,
               ease: "easeInOut",
             }}
-            className="absolute bottom-10 left-5 top-10 w-px origin-top bg-[#994B32]/50 md:left-1/2 md:-translate-x-1/2"
+            className="absolute bottom-10 left-5 top-10 w-px origin-top bg-[#244A73]/50 md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-20 md:space-y-28">
@@ -104,15 +104,15 @@ export default function HowItWorks() {
                         : "md:col-start-3 md:row-start-1 md:text-left"
                     }`}
                   >
-                    <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#994B32]">
+                    <span className="text-sm font-bold uppercase tracking-[0.18em] text-[#244A73]">
                       {step.label}
                     </span>
 
-                    <h3 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#3B302B] sm:text-4xl">
+                    <h3 className="mt-3 font-heading text-3xl font-bold tracking-tight text-[#172033] sm:text-4xl">
                       {step.title}
                     </h3>
 
-                    <p className="mt-4 text-base font-semibold leading-8 text-[#82766F]">
+                    <p className="mt-4 text-base font-semibold leading-8 text-[#64748B]">
                       {step.description}
                     </p>
                   </motion.div>
@@ -128,7 +128,7 @@ export default function HowItWorks() {
                         duration: reduceMotion ? 0 : 0.5,
                         delay: reduceMotion ? 0 : 0.15,
                       }}
-                      className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#994B32]/60 bg-white font-heading text-lg font-extrabold text-[#3B302B] shadow-sm"
+                      className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#244A73]/60 bg-white font-heading text-lg font-extrabold text-[#172B4D] shadow-sm"
                     >
                       {step.number}
                     </motion.div>
@@ -152,7 +152,7 @@ export default function HowItWorks() {
                         : "md:col-start-1 md:row-start-1"
                     }`}
                   >
-                    <div className="group overflow-hidden rounded-2xl border border-[#E8DED3] bg-white p-2 shadow-[0_8px_30px_rgba(59,48,43,0.06)] sm:p-3">
+                    <div className="group overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white p-2 shadow-[0_8px_30px_rgba(23,43,77,0.06)] sm:p-3">
                       <img
                         src={step.image}
                         alt={step.alt}

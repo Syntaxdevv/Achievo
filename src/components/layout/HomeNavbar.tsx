@@ -31,16 +31,18 @@ export default function HomeNavbar() {
     <header
       className={`sticky top-0 z-50 border-b transition-all duration-300 ${
         isScrolled
-          ? "border-[#E8E4DA] bg-white/95 shadow-[0_2px_12px_rgba(23,36,58,0.04)] backdrop-blur-md"
+          ? "border-[#E2E8F0] bg-white/95 shadow-[0_2px_12px_rgba(23,43,77,0.04)] backdrop-blur-md"
           : "border-transparent bg-transparent"
-      }`}>
+      }`}
+    >
       <nav className="relative mx-auto flex h-[76px] max-w-[1240px] items-center justify-between px-6 lg:px-10">
         <a
           href="/"
           className="flex items-center"
-          onClick={() => setIsMenuOpen(false)}>
-          <span className="font-heading text-[23px] font-extrabold tracking-[-1.3px] text-[#17243A]">
-            achievo<span className="text-[#C5A46D]">.</span>
+          onClick={() => setIsMenuOpen(false)}
+        >
+          <span className="font-heading text-[23px] font-extrabold tracking-[-1.3px] text-[#172B4D]">
+            achievo<span className="text-[#3B82F6]">.</span>
           </span>
         </a>
 
@@ -49,7 +51,7 @@ export default function HomeNavbar() {
             <a
               key={label}
               href={href}
-              className="text-[11px] font-medium text-[#737B85] transition-colors hover:text-[#C5A46D] sm:text-[13px]"
+              className="text-[11px] font-medium text-[#64748B] transition-colors hover:text-[#3B82F6] sm:text-[13px]"
             >
               {label}
             </a>
@@ -59,23 +61,24 @@ export default function HomeNavbar() {
         <button
           type="button"
           onClick={() => setIsMenuOpen((prev) => !prev)}
-          className="flex h-10 w-10 items-center justify-center text-[#17243A] transition-colors hover:text-[#C5A46D] sm:hidden"
+          className="flex h-10 w-10 items-center justify-center text-[#172B4D] transition-colors hover:text-[#3B82F6] sm:hidden"
           aria-label={
             isMenuOpen ? "Close navigation menu" : "Open navigation menu"
           }
-          aria-expanded={isMenuOpen}>
+          aria-expanded={isMenuOpen}
+        >
           {isMenuOpen ? <X size={23} /> : <Menu size={23} />}
         </button>
 
         {isMenuOpen && (
-          <div className="absolute left-0 right-0 top-full border-b border-[#E8E4DA] bg-white shadow-[0_8px_20px_rgba(23,36,58,0.06)] sm:hidden">
+          <div className="absolute left-0 right-0 top-full border-b border-[#E2E8F0] bg-white shadow-[0_8px_20px_rgba(23,43,77,0.06)] sm:hidden">
             <div className="flex flex-col px-6 py-3">
               {navigation.map(([label, href]) => (
                 <a
                   key={label}
                   href={href}
                   onClick={() => setIsMenuOpen(false)}
-                  className="border-b border-[#E8E4DA] py-4 text-[13px] font-medium text-[#737B85] transition-colors last:border-b-0 hover:text-[#C5A46D]"
+                  className="border-b border-[#E2E8F0] py-4 text-[13px] font-medium text-[#64748B] transition-colors last:border-b-0 hover:text-[#3B82F6]"
                 >
                   {label}
                 </a>

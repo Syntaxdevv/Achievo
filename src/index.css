@@ -1,18 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   scroll-behavior: smooth;
   background: #F6F0E8;
-  color: #3B302B;
+  color: #172033;
+  font-weight: 400;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
@@ -20,7 +26,16 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background: #F6F0E8;
-  color: #3B302B;
+  color: #172033;
+  font-family: "Inter", "Segoe UI", Arial, sans-serif;
+  font-weight: 400;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
 }
 
 button,
@@ -32,9 +47,33 @@ button {
   cursor: pointer;
 }
 
+strong,
+b {
+  font-weight: 700;
+}
+
 ::selection {
   color: #FFFFFF;
-  background: #994B32;
+  background: #244A73;
+}
+
+/* Improve font rendering on mobile devices */
+@media (max-width: 639px) {
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  strong,
+  b,
+  .font-semibold {
+    font-weight: 600 !important;
+  }
+
+  .font-bold,
+  .font-extrabold {
+    font-weight: 700 !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

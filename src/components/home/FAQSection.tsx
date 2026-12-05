@@ -47,15 +47,16 @@ export default function FAQSection() {
     <section
       id="features"
       className="relative scroll-mt-20 overflow-hidden bg-white py-24 md:py-28"
-      style={gridBackground}>
+      style={gridBackground}
+    >
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 md:grid-cols-[0.85fr_1.15fr] md:gap-16 lg:px-12">
         <Reveal>
           <div>
-            <p className="mb-7 text-sm font-bold uppercase tracking-[0.18em] text-[#994B32]">
+            <p className="mb-7 text-sm font-bold uppercase tracking-[0.18em] text-[#244A73]">
               FAQ
             </p>
 
-            <h2 className="font-heading max-w-md text-5xl font-bold leading-[1.12] tracking-[-0.055em] text-[#3B302B] md:text-6xl lg:text-7xl">
+            <h2 className="font-heading max-w-md text-5xl font-bold leading-[1.12] tracking-[-0.055em] text-[#172033] md:text-6xl lg:text-7xl">
               Questions?
               <br />
               We've got
@@ -63,7 +64,7 @@ export default function FAQSection() {
               answers.
             </h2>
 
-            <p className="mt-10 max-w-md text-base leading-8 text-[#82766F] md:text-lg">
+            <p className="mt-10 max-w-md text-base leading-8 text-[#64748B] md:text-lg">
               Find answers to common questions about Achievo, its resume
               templates, editing tools, and downloading your resume.
             </p>
@@ -71,18 +72,18 @@ export default function FAQSection() {
         </Reveal>
 
         <Reveal>
-          <div className="w-full border-t border-[#E8DED3]">
+          <div className="w-full border-t border-[#E2E8F0]">
             {questions.map((item) => (
               <details
                 key={item.question}
-                className="group border-b border-[#E8DED3]"
+                className="group border-b border-[#E2E8F0]"
               >
                 <summary className="flex min-h-[88px] cursor-pointer list-none items-center justify-between gap-5 py-6 [&::-webkit-details-marker]:hidden">
-                  <span className="text-base font-semibold tracking-[-0.025em] text-[#3B302B] transition-colors group-hover:text-[#994B32] md:text-xl">
+                  <span className="text-base font-semibold tracking-[-0.025em] text-[#172033] transition-colors group-hover:text-[#3B82F6] md:text-xl">
                     {item.question}
                   </span>
 
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E8DED3] text-[#82766F] transition-all duration-300 group-open:rotate-180 group-open:border-[#994B32] group-open:text-[#994B32]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#E2E8F0] text-[#64748B] transition-all duration-300 group-open:rotate-180 group-open:border-[#244A73] group-open:text-[#244A73]">
                     <svg
                       viewBox="0 0 24 24"
                       width="18"
@@ -99,7 +100,7 @@ export default function FAQSection() {
                 </summary>
 
                 <div className="max-w-xl pb-7 pr-12">
-                  <p className="text-sm leading-7 text-[#82766F] md:text-base">
+                  <p className="text-sm leading-7 text-[#64748B] md:text-base">
                     {item.answer}
                   </p>
                 </div>

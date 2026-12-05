@@ -15,15 +15,15 @@ export default function HomeFooter() {
       className="relative overflow-hidden bg-white px-6 py-8"
       style={gridBackground}>
       <div className="relative mx-auto flex max-w-[1240px] flex-col items-center gap-5">
-        <div className="flex flex-wrap items-center justify-center gap-3 text-[14px] text-[#82766F] sm:gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-3 text-[14px] text-[#64748B] sm:gap-6">
           <span>© 2026 Achievo.</span>
 
-          <span className="hidden h-5 w-px bg-[#E8DED3] sm:block" />
+          <span className="hidden h-5 w-px bg-[#E2E8F0] sm:block" />
 
           <span className="flex items-center gap-2">
             Created by
-            <strong className="font-semibold text-[#3B302B]">Sheik</strong>
-            <Heart size={16} fill="#994B32" stroke="#994B32" />
+            <strong className="font-semibold text-[#172033]">Sheik</strong>
+            <Heart size={16} fill="#3B82F6" stroke="#3B82F6" />
           </span>
         </div>
 
@@ -33,7 +33,7 @@ export default function HomeFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8DED3] bg-transparent text-[#82766F] transition-all duration-300 hover:-translate-y-1 hover:border-[#994B32] hover:bg-[#994B32] hover:text-white">
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] bg-transparent text-[#64748B] transition-all duration-300 hover:-translate-y-1 hover:border-[#244A73] hover:bg-[#244A73] hover:text-white">
             <svg
               width="19"
               height="19"
@@ -50,7 +50,7 @@ export default function HomeFooter() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook"
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E8DED3] bg-transparent text-[#82766F] transition-all duration-300 hover:-translate-y-1 hover:border-[#994B32] hover:bg-[#994B32] hover:text-white">
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] bg-transparent text-[#64748B] transition-all duration-300 hover:-translate-y-1 hover:border-[#244A73] hover:bg-[#244A73] hover:text-white" >
             <svg
               width="18"
               height="18"

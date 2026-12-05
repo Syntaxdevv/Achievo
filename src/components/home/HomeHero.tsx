@@ -58,7 +58,7 @@ function Typewriter({
       {!reduceMotion && displayed.length < text.length && (
         <span
           aria-hidden="true"
-          className="ml-0.5 inline-block h-[0.8em] w-[2px] animate-pulse bg-[#994B32] align-middle"
+          className="ml-0.5 inline-block h-[0.8em] w-[2px] animate-pulse bg-[#3B82F6] align-middle"
         />
       )}
     </span>
@@ -79,17 +79,17 @@ export default function HomeHero() {
       <div className="mx-auto w-full max-w-[900px]">
         <h1
           aria-label="Turn your ambition into achievement."
-          className="min-h-[100px] font-heading text-[43px] font-bold leading-[1.13] tracking-[-2.4px] text-[#3B302B] sm:min-h-[145px] sm:text-6xl lg:min-h-[175px] lg:text-[76px] lg:leading-[1.1] lg:tracking-[-3.8px]"
+          className="min-h-[100px] font-heading text-[43px] font-bold leading-[1.13] tracking-[-2.4px] text-[#172033] sm:min-h-[145px] sm:text-6xl lg:min-h-[175px] lg:text-[76px] lg:leading-[1.1] lg:tracking-[-3.8px]"
         >
           <Typewriter text="Turn your ambition" speed={35} />
           <br />
           <Typewriter text="into " speed={35} delay={650} />
-          <span className="font-editorial font-normal italic text-[#994B32]">
+          <span className="font-editorial font-normal italic text-[#244A73]">
             <Typewriter text="achievement." speed={35} delay={850} />
           </span>
         </h1>
 
-        <p className="mx-auto mt-8 min-h-[64px] max-w-[570px] text-[15px] leading-[2] text-[#82766F] sm:text-[16px]">
+        <p className="mx-auto mt-8 min-h-[64px] max-w-[570px] text-[15px] leading-[2] text-[#64748B] sm:text-[16px]">
           Create a resume that reflects your potential. Choose a design, make it
           yours, and take the next step in your career.
         </p>
@@ -105,7 +105,7 @@ export default function HomeHero() {
         >
           <button
             onClick={browseTemplates}
-            className="group inline-flex items-center justify-center rounded-full bg-[#994B32] px-9 py-[17px] text-[13px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#7F3E2C]"
+            className="group inline-flex items-center justify-center rounded-full bg-[#172B4D] px-9 py-[17px] text-[13px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#244A73]"
           >
             Create Resume
             <ArrowRight
@@ -114,11 +114,11 @@ export default function HomeHero() {
             />
           </button>
 
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[12px] font-medium text-[#82766F]">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 text-[12px] font-medium text-[#64748B]">
             {["Easy to use", "Customizable designs", "PDF export"].map(
               (item) => (
                 <span key={item} className="flex items-center gap-2">
-                  <Check size={14} strokeWidth={2} className="text-[#994B32]" />
+                  <Check size={14} strokeWidth={2} className="text-[#3B82F6]" />
                   {item}
                 </span>
               ),
