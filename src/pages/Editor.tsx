@@ -67,7 +67,7 @@ export default function Editor() {
     if (!container) return;
 
     const updateScale = () => {
-      const availableWidth = container.clientWidth - 34;
+      const availableWidth = Math.max(0, container.clientWidth - 16);
 
       const scale = Math.min(
         1,
@@ -296,7 +296,7 @@ export default function Editor() {
       )}
 
       <header className="editor-no-print sticky top-0 z-30 border-b border-[#E9E4D9] bg-white">
-        <div className="mx-auto flex max-w-[1500px] items-center justify-between px-5 py-4 lg:px-8">
+        <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-5 sm:py-4 lg:px-8">
           <div className="flex items-center gap-4">
             <button
               type="button"
@@ -329,26 +329,25 @@ export default function Editor() {
               className="inline-flex items-center gap-2 border border-[#E9E4D9] bg-white px-3 py-2.5 text-xs font-semibold text-[#263B55] transition hover:bg-[#F7F4EF] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
             >
               <Download size={15} />
-              {isExportingWord ? "Generating..." : "Export Word"}
+              {isExportingWord ? "Generating..." : "Word"}
             </button>
 
             <button
               type="button"
               onClick={requestExportPDF}
               disabled={isExporting || isExportingWord}
-              className="inline-flex items-center gap-2 bg-[#B42335] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#941C2C] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
-            >
+              className="inline-flex items-center gap-2 bg-[#B42335] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#941C2C] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4">
               <Download size={15} />
-              {isExporting ? "Generating PDF..." : "Export PDF"}
+             {isExporting ? "Generating..." : "PDF"}
             </button>
           </div>
         </div>
       </header>
 
-      <main className="mx-auto grid max-w-[1500px] grid-cols-1 gap-8 px-5 py-8 lg:grid-cols-[minmax(0,1fr)_minmax(450px,0.95fr)] lg:px-8">
+      <main className="mx-auto grid w-full max-w-[1500px] grid-cols-1 gap-6 px-3 py-5 sm:gap-8 sm:px-5 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(450px,0.95fr)] lg:px-8">
         <div className="editor-no-print min-w-0">
           <div className="mb-7">
-            <h1 className="mt-2 text-3xl font-bold tracking-tight text-[#17243A]">
+            <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#17243A] sm:text-3xl">
               Build your professional resume.
             </h1>
 
@@ -599,9 +598,8 @@ export default function Editor() {
 
           <div
             ref={previewContainerRef}
-            className="w-full overflow-hidden pb-6"
-          >
-            <div className="flex justify-center rounded-sm border border-[#E9E4D9] bg-[#F3F1ED] p-4">
+            className="w-full overflow-hidden pb-6">
+            <div className="flex w-full justify-center overflow-hidden rounded-sm border border-[#E9E4D9] bg-[#F3F1ED] p-2 sm:p-4">
               <div
                 style={{
                   width: `${selectedPaper.width * previewScale}px`,
