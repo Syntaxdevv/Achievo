@@ -12,7 +12,7 @@ Achievo is a web-based resume builder designed to help users create professional
 - **PDF Export** – Download your completed resume as a PDF.
 - **Word Export** – Export your resume in an editable Word document.
 - **Multiple Paper Sizes** – Choose your preferred document size.
-- **Security Verification** – CAPTCHA verification before exporting.
+- **Security Verification** – Cloudflare Turnstile verification before exporting.
 
 ## Tech Stack
 
