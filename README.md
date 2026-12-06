@@ -1,29 +1,61 @@
 # Achievo
 
-**Create a resume that moves your career forward.**
+**Build a resume that moves your career forward.**
 
-Achievo is a web-based resume builder designed to help users create professional resumes with ease. Choose from customizable templates, organize your information, and export your finished resume in PDF or Word format.
+Achievo is a resume builder web application that helps users create, customize, and export professional resumes. It provides editable resume sections, multiple resume templates, and a live preview so users can see their changes as they build their document.
 
 ## Features
 
-- **Resume Templates** – Choose from different professionally designed resume layouts.
-- **Resume Editor** – Easily add and manage your personal and professional information.
-- **Live Preview** – Preview your resume while editing.
-- **PDF Export** – Download your completed resume as a PDF.
-- **Word Export** – Export your resume in an editable Word document.
-- **Multiple Paper Sizes** – Choose your preferred document size.
-- **Security Verification** – Cloudflare Turnstile verification before exporting.
+- **Multiple Resume Templates** — Choose from different resume designs for different professional needs.
+- **JSON-Based Templates** — Resume template configurations are organized using JSON files.
+- **Resume Editor** — Add and edit personal information, professional summaries, work experience, education, skills, and other resume sections.
+- **Live Resume Preview** — See your resume update while editing.
+- **Customizable Design** — Adjust resume font sizes and paper settings.
+- **PDF Export** — Export your completed resume as a PDF document.
+- **Word Export** — Download your resume in Word format.
+- **Responsive Interface** — Use the application across different screen sizes.
+- **Animated UI** — Smooth transitions and interactions for a more engaging experience.
 
 ## Tech Stack
 
-- React
-- TypeScript
-- Vite
-- Tailwind CSS
-- React Router
-- Framer Motion
-- html2pdf.js
-- docx
+| Technology | Purpose |
+|---|---|
+| React | User interface |
+| TypeScript | Type safety |
+| Vite | Development and build tooling |
+| Tailwind CSS | Styling |
+| Framer Motion | Animations and transitions |
+| React Router | Application routing |
+| Lucide React | Icons |
+| html2pdf.js | PDF generation |
+
+## Project Structure
+
+```text
+achievo/
+├── public/
+├── src/
+│   ├── components/
+│   │   ├── home/
+│   │   ├── layout/
+│   │   └── resume/
+│   │       ├── editor/
+│   │       ├── renderer/
+│   │       └── shared/
+│   ├── config/
+│   │   └── templates/
+│   ├── data/
+│   ├── hooks/
+│   ├── pages/
+│   ├── types/
+│   ├── utils/
+│   ├── App.tsx
+│   └── main.tsx
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
 
 ## Getting Started
 
@@ -31,51 +63,75 @@ Achievo is a web-based resume builder designed to help users create professional
 
 - Node.js
 - npm
+- Git
 
 ### Installation
 
-Clone the repository:
+1. Clone the repository:
 
-```bash
-git clone https://github.com/Syntaxdevv/Achievo.git
-```
+   ```bash
+   git clone https://github.com/Syntaxdevv/Achievo.git
+   ```
 
-Navigate to the project directory:
+2. Navigate to the project directory:
 
-```bash
-cd Achievo
-```
+   ```bash
+   cd Achievo
+   ```
 
-Install dependencies:
+3. Install dependencies:
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-Start the development server:
+4. Start the development server:
 
-```bash
-npm run dev
-```
+   ```bash
+   npm run dev
+   ```
 
-Open the local URL provided by Vite in your browser.
+5. Open the local URL provided by Vite in your browser.
 
-### Production Build
+## Available Scripts
 
-To create a production build:
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Build the application for production |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint checks, if configured |
 
-```bash
-npm run build
-```
+## Resume Templates
 
-To preview the production build locally:
+Achievo uses a JSON-based template configuration approach. Each template configuration defines the structure and design settings used by the resume renderer.
 
-```bash
-npm run preview
-```
+This approach helps keep template data organized and makes it easier to maintain and expand the available resume designs.
 
-### MORE TEMPLATE SOON 
+## Resume Sections
+
+Users can build their resumes using editable sections, including:
+
+- Personal Information
+- Professional Summary
+- Work Experience
+- Education
+- Skills
+- Projects
+- Certifications
+- Achievements
+- Languages
+- Volunteer Experience
+- Character References
+
+## Export Options
+
+Once the resume is complete, users can export their document in:
+
+- PDF
+- Microsoft Word
 
 ## License
 
-This project is licensed under the MIT License.
+Permission is hereby granted to use, copy, modify, and distribute this software, provided that the original copyright notice is retained.
+
