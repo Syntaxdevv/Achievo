@@ -79,7 +79,8 @@ export default function ResumeRenderer({
               ? `2px solid ${config.colors.accent}`
               : undefined,
           paddingBottom: editorial || split ? "16px" : undefined,
-        }}>
+        }}
+      >
         {data.personal.photo && (
           <img
             src={data.personal.photo}
@@ -97,7 +98,8 @@ export default function ResumeRenderer({
           style={{
             color,
             fontSize: `${headingSize}px`,
-          }} >
+          }}
+        >
           {data.personal.name || "Your Name"}
         </h1>
 
@@ -107,7 +109,8 @@ export default function ResumeRenderer({
             style={{
               color: subtitle,
               fontSize: `${config.typography.bodySize * fontScale}px`,
-            }} >
+            }}
+          >
             {data.personal.title}
           </p>
         )}
@@ -141,7 +144,8 @@ export default function ResumeRenderer({
         padding: style === "compact" ? "20px 14px" : "30px 20px",
         minHeight: "100%",
         boxSizing: "border-box",
-      }}>
+      }}
+    >
       {headerStyle === "sidebar" && <Header sidebar />}
 
       {renderSections(sidebarSections, true)}
@@ -154,7 +158,8 @@ export default function ResumeRenderer({
       style={{
         padding: style === "compact" ? "20px 18px" : "32px 28px",
         boxSizing: "border-box",
-      }}>
+      }}
+    >
       {headerStyle !== "sidebar" && <Header />}
 
       {renderSections(mainSections)}
@@ -176,7 +181,8 @@ export default function ResumeRenderer({
                 ? `${config.columns.sidebar}fr ${config.columns.main}fr`
                 : `${config.columns.main}fr ${config.columns.sidebar}fr`,
             minHeight: `${paperHeight || 842}px`,
-          }} >
+          }}
+        >
           {sidebarPosition === "left" ? (
             <>
               <Sidebar />
@@ -195,7 +201,8 @@ export default function ResumeRenderer({
           style={{
             padding: style === "compact" ? "20px" : "32px",
             boxSizing: "border-box",
-          }}>
+          }}
+        >
           <Header />
           {renderSections(mainSections)}
         </main>

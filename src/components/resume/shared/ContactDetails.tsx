@@ -1,4 +1,3 @@
-
 import type { ResumePersonal, ResumeStyle } from "../../../types/resume";
 
 interface ContactDetailsProps {
@@ -33,9 +32,7 @@ export default function ContactDetails({
   if (contacts.length === 0) return null;
 
   const isModern = style === "modern";
-  const isColumn = layout
-    ? layout === "column"
-    : isModern;
+  const isColumn = layout ? layout === "column" : isModern;
 
   return (
     <div
@@ -46,22 +43,14 @@ export default function ContactDetails({
       }`}
       style={{
         fontSize: `${9.5 * fontScale}px`,
-        color:
-          textColor ??
-          (isModern ? "#CBD5E1" : "#4B5563"),
-      }}
-    >
+        color: textColor ?? (isModern ? "#CBD5E1" : "#4B5563"),
+      }} >
       {contacts.map((contact) => (
-        <span
-          key={contact.label}
-          className="max-w-full break-words"
-        >
+        <span key={contact.label} className="max-w-full break-words">
           <span
             className="mr-1 font-semibold"
             style={{
-              color:
-                labelColor ??
-                (isModern ? "#FFFFFF" : undefined),
+              color: labelColor ?? (isModern ? "#FFFFFF" : undefined),
             }}
           >
             {contact.label}:

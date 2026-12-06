@@ -1,4 +1,3 @@
-
 import type { ReactNode } from "react";
 import type { ResumeStyle } from "../../../types/resume";
 
@@ -41,8 +40,7 @@ export default function SectionTitle({
       className={`mb-3 !text-left border-b pb-2 font-bold uppercase tracking-[1.35px] ${sectionHeadingStyles[style]}`}
       style={{
         fontSize: `${10 * fontScale}px`,
-      }}
-    >
+      }} >
       {children}
     </h3>
   );

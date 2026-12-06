@@ -1,4 +1,3 @@
-
 import type { ResumeData, ResumeStyle } from "./resume";
 
 export const templateStyles: Record<number, ResumeStyle> = {

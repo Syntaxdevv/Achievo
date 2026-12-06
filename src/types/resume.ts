@@ -1,4 +1,3 @@
-
 export type ResumeStyle =
   | "classic"
   | "modern"
@@ -18,7 +17,7 @@ export type ResumeStyle =
   | "graduate"
   | "meridian"
   | "asymmetric";
-  
+
 export type ResumePersonal = {
   name: string;
   title: string;

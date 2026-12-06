@@ -3,11 +3,13 @@ import Home from "./pages/Home";
 import Templates from "./pages/Templates";
 import Editor from "./pages/Editor";
 import Cursor from "./components/layout/Cursor";
+import TapEffect from "./components/layout/TapEffect";
 
 function App() {
   return (
     <BrowserRouter>
       <Cursor />
+      <TapEffect />
 
       <Routes>
         <Route path="/" element={<Home />} />
