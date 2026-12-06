@@ -1,11 +1,24 @@
+
 export type ResumeStyle =
   | "classic"
   | "modern"
   | "minimal"
   | "executive"
   | "creative"
-  | "essential";
-
+  | "essential"
+  | "nordic"
+  | "compact"
+  | "academic"
+  | "tech"
+  | "portfolio"
+  | "elegant"
+  | "swiss"
+  | "corporate"
+  | "monochrome"
+  | "graduate"
+  | "meridian"
+  | "asymmetric";
+  
 export type ResumePersonal = {
   name: string;
   title: string;

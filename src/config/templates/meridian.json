@@ -1,0 +1,38 @@
+﻿{
+  "id": "meridian",
+  "colors": {
+    "background": "#FFFFFF",
+    "accent": "#476B57",
+    "sidebar": "#EAF0EB",
+    "text": "#263B32"
+  },
+  "sectionStyle": "minimal",
+  "description": "Balanced sage green two-column resume.",
+  "sections": {
+    "sidebar": ["contact", "skills", "languages"],
+    "main": [
+      "summary",
+      "experience",
+      "education",
+      "projects",
+      "certifications",
+      "achievements",
+      "volunteer",
+      "references"
+    ]
+  },
+  "layout": "two-column",
+  "name": "Meridian",
+  "headerStyle": "sidebar",
+  "spacing": "spacious",
+  "columns": {
+    "sidebar": 33,
+    "main": 67
+  },
+  "typography": {
+    "bodySize": 9.5,
+    "headingSize": 11,
+    "fontFamily": "Georgia, serif",
+    "nameSize": 24
+  }
+}

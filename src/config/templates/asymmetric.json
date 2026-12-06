@@ -1,0 +1,37 @@
+﻿{
+  "id": "asymmetric",
+  "colors": {
+    "background": "#FFFFFF",
+    "accent": "#7C3AED",
+    "sidebar": "#F3F4F6",
+    "text": "#202938"
+  },
+  "sectionStyle": "numbered",
+  "description": "Offset editorial composition with expressive purple accents.",
+  "sections": {
+    "sidebar": ["contact", "education", "skills", "languages"],
+    "main": [
+      "summary",
+      "experience",
+      "projects",
+      "certifications",
+      "achievements",
+      "volunteer",
+      "references"
+    ]
+  },
+  "layout": "two-column",
+  "name": "Asymmetric",
+  "headerStyle": "split",
+  "spacing": "comfortable",
+  "columns": {
+    "sidebar": 40,
+    "main": 60
+  },
+  "typography": {
+    "bodySize": 9.5,
+    "headingSize": 11,
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 27
+  }
+}

@@ -1,0 +1,37 @@
+﻿{
+  "id": "essential",
+  "name": "Essential",
+  "description": "Compact two-column resume focused on clarity and practical information.",
+  "layout": "two-column",
+  "headerStyle": "sidebar",
+  "sectionStyle": "accent-bar",
+  "spacing": "compact",
+  "columns": {
+    "sidebar": 34,
+    "main": 66
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#F1F5F9",
+    "text": "#1F2937",
+    "accent": "#2563EB"
+  },
+  "typography": {
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 22,
+    "bodySize": 9,
+    "headingSize": 11
+  },
+  "sections": {
+    "sidebar": ["contact", "skills", "languages", "certifications"],
+    "main": [
+      "summary",
+      "experience",
+      "education",
+      "projects",
+      "achievements",
+      "volunteer",
+      "references"
+    ]
+  }
+}

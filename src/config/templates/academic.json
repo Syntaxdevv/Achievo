@@ -1,0 +1,38 @@
+﻿{
+  "id": "academic",
+  "name": "Academic",
+  "description": "A formal academic resume emphasizing education, achievements, and qualifications.",
+  "layout": "single-column",
+  "headerStyle": "classic",
+  "sectionStyle": "numbered",
+  "spacing": "comfortable",
+  "columns": { "sidebar": 0, "main": 100 },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#FFFFFF",
+    "text": "#292D32",
+    "accent": "#344B63"
+  },
+  "typography": {
+    "fontFamily": "Georgia, serif",
+    "nameSize": 25,
+    "bodySize": 10,
+    "headingSize": 12
+  },
+  "sections": {
+    "sidebar": [],
+    "main": [
+      "contact",
+      "education",
+      "experience",
+      "achievements",
+      "certifications",
+      "projects",
+      "summary",
+      "skills",
+      "languages",
+      "volunteer",
+      "references"
+    ]
+  }
+}

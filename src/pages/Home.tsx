@@ -10,6 +10,7 @@ export default function Home() {
     <main className="min-h-screen bg-[#F7F4EF]">
       <div className="relative">
         <HomeHero />
+        
 
         <div className="absolute inset-x-0 top-0 z-50">
           <HomeNavbar />

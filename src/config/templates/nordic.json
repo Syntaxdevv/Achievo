@@ -1,0 +1,38 @@
+﻿{
+  "id": "nordic",
+  "name": "Nordic",
+  "description": "A Scandinavian-inspired design with refined typography and generous whitespace.",
+  "layout": "single-column",
+  "headerStyle": "centered",
+  "sectionStyle": "underline",
+  "spacing": "spacious",
+  "columns": { "sidebar": 0, "main": 100 },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#FFFFFF",
+    "text": "#303A3A",
+    "accent": "#82918A"
+  },
+  "typography": {
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 28,
+    "bodySize": 10,
+    "headingSize": 12
+  },
+  "sections": {
+    "sidebar": [],
+    "main": [
+      "contact",
+      "summary",
+      "experience",
+      "education",
+      "skills",
+      "projects",
+      "certifications",
+      "achievements",
+      "languages",
+      "volunteer",
+      "references"
+    ]
+  }
+}

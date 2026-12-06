@@ -1,0 +1,41 @@
+﻿{
+  "id": "monochrome",
+  "colors": {
+    "background": "#FFFFFF",
+    "accent": "#171717",
+    "sidebar": "#FFFFFF",
+    "text": "#171717"
+  },
+  "sectionStyle": "underline",
+  "description": "Black and white editorial typography.",
+  "sections": {
+    "sidebar": [],
+    "main": [
+      "summary",
+      "experience",
+      "education",
+      "skills",
+      "projects",
+      "certifications",
+      "achievements",
+      "languages",
+      "volunteer",
+      "references",
+      "contact"
+    ]
+  },
+  "layout": "single-column",
+  "name": "Monochrome",
+  "headerStyle": "editorial",
+  "spacing": "spacious",
+  "columns": {
+    "sidebar": 0,
+    "main": 100
+  },
+  "typography": {
+    "bodySize": 10,
+    "headingSize": 12,
+    "fontFamily": "Georgia, serif",
+    "nameSize": 34
+  }
+}

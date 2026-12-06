@@ -1,0 +1,31 @@
+﻿{
+  "id": "creative",
+  "name": "Creative",
+  "description": "Distinctive two-column resume with expressive accents.",
+  "layout": "two-column",
+  "columns": { "sidebar": 36, "main": 64 },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#F3EDE5",
+    "text": "#292524",
+    "accent": "#B66A4A"
+  },
+  "typography": {
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 24,
+    "bodySize": 10,
+    "headingSize": 12
+  },
+  "sections": {
+    "sidebar": ["contact", "skills", "languages", "certifications"],
+    "main": [
+      "summary",
+      "experience",
+      "projects",
+      "education",
+      "achievements",
+      "volunteer",
+      "references"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+﻿{
+  "id": "minimal",
+  "name": "Minimalist",
+  "description": "Modern editorial resume with refined typography and generous whitespace.",
+  "layout": "single-column",
+  "headerStyle": "editorial",
+  "sectionStyle": "minimal",
+  "spacing": "spacious",
+  "columns": {
+    "sidebar": 0,
+    "main": 100
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#FFFFFF",
+    "text": "#252525",
+    "accent": "#777777"
+  },
+  "typography": {
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 34,
+    "bodySize": 10,
+    "headingSize": 11
+  },
+  "sections": {
+    "sidebar": [],
+    "main": [
+      "contact",
+      "summary",
+      "experience",
+      "projects",
+      "education",
+      "skills",
+      "certifications",
+      "achievements",
+      "languages",
+      "volunteer",
+      "references"
+    ]
+  }
+}

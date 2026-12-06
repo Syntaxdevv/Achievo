@@ -1,0 +1,37 @@
+﻿{
+  "id": "graduate",
+  "colors": {
+    "background": "#FFFFFF",
+    "accent": "#2563A6",
+    "sidebar": "#EFF5FC",
+    "text": "#293548"
+  },
+  "sectionStyle": "underline",
+  "description": "Education-first resume for new graduates.",
+  "sections": {
+    "sidebar": ["contact", "skills", "languages", "certifications"],
+    "main": [
+      "education",
+      "projects",
+      "summary",
+      "experience",
+      "achievements",
+      "volunteer",
+      "references"
+    ]
+  },
+  "layout": "two-column",
+  "name": "Graduate",
+  "headerStyle": "centered",
+  "spacing": "comfortable",
+  "columns": {
+    "sidebar": 36,
+    "main": 64
+  },
+  "typography": {
+    "bodySize": 10,
+    "headingSize": 12,
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 27
+  }
+}

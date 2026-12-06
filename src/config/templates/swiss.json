@@ -1,0 +1,41 @@
+﻿{
+  "id": "swiss",
+  "colors": {
+    "background": "#FFFFFF",
+    "accent": "#D62828",
+    "sidebar": "#FFFFFF",
+    "text": "#202020"
+  },
+  "sectionStyle": "numbered",
+  "description": "Editorial grid with bold Swiss typography.",
+  "sections": {
+    "sidebar": [],
+    "main": [
+      "summary",
+      "experience",
+      "education",
+      "skills",
+      "projects",
+      "certifications",
+      "achievements",
+      "languages",
+      "volunteer",
+      "references",
+      "contact"
+    ]
+  },
+  "layout": "single-column",
+  "name": "Swiss",
+  "headerStyle": "editorial",
+  "spacing": "comfortable",
+  "columns": {
+    "sidebar": 0,
+    "main": 100
+  },
+  "typography": {
+    "bodySize": 10,
+    "headingSize": 12,
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 32
+  }
+}

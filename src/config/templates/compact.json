@@ -1,0 +1,38 @@
+﻿{
+  "id": "compact",
+  "name": "Compact",
+  "description": "A space-efficient resume designed to present more information clearly.",
+  "layout": "single-column",
+  "headerStyle": "compact",
+  "sectionStyle": "minimal",
+  "spacing": "compact",
+  "columns": { "sidebar": 0, "main": 100 },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#FFFFFF",
+    "text": "#263238",
+    "accent": "#526D82"
+  },
+  "typography": {
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 22,
+    "bodySize": 9,
+    "headingSize": 11
+  },
+  "sections": {
+    "sidebar": [],
+    "main": [
+      "contact",
+      "summary",
+      "skills",
+      "experience",
+      "education",
+      "projects",
+      "certifications",
+      "achievements",
+      "languages",
+      "volunteer",
+      "references"
+    ]
+  }
+}

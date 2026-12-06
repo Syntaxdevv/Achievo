@@ -1,0 +1,41 @@
+﻿{
+  "id": "classic",
+  "name": "Classic",
+  "description": "Timeless traditional resume with formal typography and structured sections.",
+  "layout": "single-column",
+  "headerStyle": "centered",
+  "sectionStyle": "underline",
+  "spacing": "comfortable",
+  "columns": {
+    "sidebar": 0,
+    "main": 100
+  },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#FFFFFF",
+    "text": "#263445",
+    "accent": "#344B63"
+  },
+  "typography": {
+    "fontFamily": "Georgia, serif",
+    "nameSize": 27,
+    "bodySize": 10,
+    "headingSize": 13
+  },
+  "sections": {
+    "sidebar": [],
+    "main": [
+      "contact",
+      "summary",
+      "education",
+      "experience",
+      "skills",
+      "achievements",
+      "certifications",
+      "projects",
+      "languages",
+      "volunteer",
+      "references"
+    ]
+  }
+}

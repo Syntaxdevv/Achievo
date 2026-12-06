@@ -1,0 +1,32 @@
+﻿{
+  "id": "modern",
+  "name": "Modern",
+  "description": "Contemporary two-column professional resume.",
+  "layout": "two-column",
+  "columns": { "sidebar": 34, "main": 66 },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#17243A",
+    "text": "#273142",
+    "accent": "#64748B"
+  },
+  "typography": {
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 20,
+    "bodySize": 9.5,
+    "headingSize": 11
+  },
+  "sections": {
+    "sidebar": ["contact", "skills", "languages"],
+    "main": [
+      "summary",
+      "experience",
+      "education",
+      "projects",
+      "certifications",
+      "achievements",
+      "volunteer",
+      "references"
+    ]
+  }
+}

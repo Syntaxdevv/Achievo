@@ -1,0 +1,26 @@
+﻿{
+  "id": "elegant",
+  "name": "Elegant",
+  "description": "A sophisticated layout with charcoal tones, burgundy accents, and refined typography.",
+  "layout": "two-column",
+  "headerStyle": "split",
+  "sectionStyle": "underline",
+  "spacing": "comfortable",
+  "columns": { "sidebar": 34, "main": 66 },
+  "colors": {
+    "background": "#FFFFFF",
+    "sidebar": "#29252A",
+    "text": "#302D32",
+    "accent": "#873C50"
+  },
+  "typography": {
+    "fontFamily": "Georgia, serif",
+    "nameSize": 25,
+    "bodySize": 9.5,
+    "headingSize": 12
+  },
+  "sections": {
+    "sidebar": ["contact", "skills", "languages"],
+    "main": ["summary", "experience", "education", "projects", "certifications", "achievements", "volunteer", "references"]
+  }
+}

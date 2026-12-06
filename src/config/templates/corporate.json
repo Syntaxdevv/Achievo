@@ -1,0 +1,37 @@
+﻿{
+  "id": "corporate",
+  "colors": {
+    "background": "#FFFFFF",
+    "accent": "#315B88",
+    "sidebar": "#172B4D",
+    "text": "#263445"
+  },
+  "sectionStyle": "accent-bar",
+  "description": "Formal business resume with a navy sidebar.",
+  "sections": {
+    "sidebar": ["contact", "skills", "languages", "certifications"],
+    "main": [
+      "summary",
+      "experience",
+      "education",
+      "projects",
+      "achievements",
+      "volunteer",
+      "references"
+    ]
+  },
+  "layout": "two-column",
+  "name": "Corporate",
+  "headerStyle": "sidebar",
+  "spacing": "comfortable",
+  "columns": {
+    "sidebar": 34,
+    "main": 66
+  },
+  "typography": {
+    "bodySize": 9.5,
+    "headingSize": 11,
+    "fontFamily": "Arial, sans-serif",
+    "nameSize": 23
+  }
+}
