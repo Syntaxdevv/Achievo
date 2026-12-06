@@ -128,8 +128,7 @@ export default function HowItWorks() {
                         duration: reduceMotion ? 0 : 0.5,
                         delay: reduceMotion ? 0 : 0.15,
                       }}
-                      className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#244A73]/60 bg-white font-heading text-lg font-extrabold text-[#172B4D] shadow-sm"
-                    >
+                      className="flex h-14 w-14 items-center justify-center rounded-full border-2 border-[#244A73]/60 bg-white font-heading text-lg font-extrabold text-[#172B4D] shadow-sm" >
                       {step.number}
                     </motion.div>
                   </div>

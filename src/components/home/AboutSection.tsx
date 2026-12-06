@@ -1,4 +1,3 @@
-
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -21,8 +20,7 @@ export default function AboutSection() {
     <section
       id="career"
       className="relative scroll-mt-20 overflow-hidden bg-white px-6 py-24 sm:px-10 lg:px-16"
-      style={gridBackground}
-    >
+      style={gridBackground}>
       <div className="relative mx-auto max-w-[1250px]">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
@@ -31,8 +29,7 @@ export default function AboutSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
-              className="mb-7 text-[11px] font-semibold uppercase tracking-[3px] text-[#244A73]"
-            >
+              className="mb-7 text-[11px] font-semibold uppercase tracking-[3px] text-[#244A73]">
               A little about Achievo
             </motion.p>
 
@@ -44,8 +41,7 @@ export default function AboutSection() {
                 duration: 0.8,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="font-heading text-[clamp(3rem,5.5vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.065em] text-[#172033]"
-            >
+              className="font-heading text-[clamp(3rem,5.5vw,5.5rem)] font-bold leading-[0.98] tracking-[-0.065em] text-[#172033]" >
               More than
               <br />
               a resume.
@@ -67,8 +63,7 @@ export default function AboutSection() {
               delay: 0.15,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="max-w-[470px] lg:ml-auto"
-          >
+            className="max-w-[470px] lg:ml-auto" >
             <p className="text-[17px] leading-[1.9] text-[#64748B]">
               Achievo is a modern, web-based resume builder designed to help you
               create a professional resume with ease.

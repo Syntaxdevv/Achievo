@@ -1,4 +1,3 @@
-
 import type { ResumeStyle } from "./resume";
 
 export type ResumeSectionKey =

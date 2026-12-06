@@ -1,24 +1,14 @@
-
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import html2pdf from "html2pdf.js";
-import {
-  ArrowLeft,
-  Download,
-  Eye,
-  ChevronDown,
-  Check,
-} from "lucide-react";
-
+import { ArrowLeft, Download, Eye, ChevronDown, Check } from "lucide-react";
 import { exportWord } from "../utils/exportWord";
 import { templateStyles } from "../types/emptyResume";
 import { useResumeEditor } from "../hooks/useResumeEditor";
 import ResumeDesign from "../components/resume/ResumeDesign";
 import { paperSizes } from "../data/paperSizes";
-
 import PaperSizeSelector from "../components/editor/PaperSizeSelector";
 import ExportCaptcha from "../components/editor/ExportCaptcha";
-
 import PersonalInformation from "../components/editor/sections/PersonalInformation";
 import ProfessionalSummary from "../components/editor/sections/ProfessionalSummary";
 import WorkExperience from "../components/editor/sections/WorkExperience";
@@ -64,36 +54,26 @@ export default function Editor() {
   const [fontScale, setFontScale] = useState(1);
   const [previewScale, setPreviewScale] = useState(1);
 
-  const [pendingExport, setPendingExport] =
-    useState<PendingExport>(null);
+  const [pendingExport, setPendingExport] = useState<PendingExport>(null);
 
-  const [isFontDropdownOpen, setIsFontDropdownOpen] =
-    useState(false);
+  const [isFontDropdownOpen, setIsFontDropdownOpen] = useState(false);
 
   const previewContainerRef = useRef<HTMLDivElement>(null);
 
   const selectedPaper =
-    paperSizes.find((paper) => paper.id === selectedPaperId) ??
-    paperSizes[0];
+    paperSizes.find((paper) => paper.id === selectedPaperId) ?? paperSizes[0];
 
-  // Responsive preview scaling
   useEffect(() => {
     const container = previewContainerRef.current;
 
     if (!container) return;
 
     const updateScale = () => {
-      const availableWidth = Math.max(
-        0,
-        container.clientWidth - 32,
-      );
+      const availableWidth = Math.max(0, container.clientWidth - 32);
 
       const scale = Math.min(
         1,
-        Math.max(
-          0.1,
-          availableWidth / selectedPaper.width,
-        ),
+        Math.max(0.1, availableWidth / selectedPaper.width),
       );
 
       setPreviewScale(scale);
@@ -117,7 +97,6 @@ export default function Editor() {
     }));
   };
 
-  // Export requests
   const requestExportPDF = () => {
     if (isExporting || isExportingWord) return;
 
@@ -144,11 +123,8 @@ export default function Editor() {
     }
   };
 
-  // PDF export
   const exportPDF = async () => {
-    const element = document.getElementById(
-      "resume-print-area",
-    );
+    const element = document.getElementById("resume-print-area");
 
     if (!element || isExporting) return;
 
@@ -168,9 +144,7 @@ export default function Editor() {
         await document.fonts.ready;
       }
 
-      const exportElement = element.cloneNode(
-        true,
-      ) as HTMLElement;
+      const exportElement = element.cloneNode(true) as HTMLElement;
 
       exportContainer.style.position = "fixed";
       exportContainer.style.left = "-10000px";
@@ -179,7 +153,6 @@ export default function Editor() {
       exportContainer.style.background = "#ffffff";
       exportContainer.style.zIndex = "-1";
       exportContainer.style.pointerEvents = "none";
-
       exportElement.style.width = `${selectedPaper.width}px`;
       exportElement.style.minWidth = `${selectedPaper.width}px`;
       exportElement.style.maxWidth = "none";
@@ -195,9 +168,7 @@ export default function Editor() {
       exportContainer.appendChild(exportElement);
       document.body.appendChild(exportContainer);
 
-      const images = Array.from(
-        exportElement.querySelectorAll("img"),
-      );
+      const images = Array.from(exportElement.querySelectorAll("img"));
 
       await Promise.all(
         images.map(async (image) => {
@@ -212,14 +183,11 @@ export default function Editor() {
 
       const options = {
         margin: 0,
-
         filename: `${safeName}-resume.pdf`,
-
         image: {
           type: "png" as const,
           quality: 1,
         },
-
         html2canvas: {
           scale: 3,
           useCORS: true,
@@ -230,24 +198,18 @@ export default function Editor() {
 
           onclone: (clonedDocument: Document) => {
             const clonedResume =
-              clonedDocument.getElementById(
-                "resume-print-area",
-              );
+              clonedDocument.getElementById("resume-print-area");
 
             if (!clonedResume) return;
 
             const nodes = [
               clonedResume,
-              ...Array.from(
-                clonedResume.querySelectorAll<HTMLElement>("*"),
-              ),
+              ...Array.from(clonedResume.querySelectorAll<HTMLElement>("*")),
             ];
 
             nodes.forEach((node) => {
               const computed =
-                clonedDocument.defaultView?.getComputedStyle(
-                  node,
-                );
+                clonedDocument.defaultView?.getComputedStyle(node);
 
               if (!computed) return;
 
@@ -266,8 +228,7 @@ export default function Editor() {
               ];
 
               properties.forEach((property) => {
-                const value =
-                  computed.getPropertyValue(property);
+                const value = computed.getPropertyValue(property);
 
                 if (!value.includes("oklch")) return;
 
@@ -293,36 +254,28 @@ export default function Editor() {
             });
           },
         },
-
         jsPDF: {
           unit: "mm" as const,
           format: selectedPaper.pdfFormat,
           orientation: "portrait" as const,
           compress: true,
         },
-
         pagebreak: {
           mode: ["css", "legacy"],
         },
       };
 
-      await html2pdf()
-        .set(options)
-        .from(exportElement)
-        .save();
+      await html2pdf().set(options).from(exportElement).save();
     } catch (error) {
       console.error("PDF export failed:", error);
 
-      window.alert(
-        "Unable to export your resume. Please try again.",
-      );
+      window.alert("Unable to export your resume. Please try again.");
     } finally {
       exportContainer.remove();
       setIsExporting(false);
     }
   };
 
-  // Word export
   const handleExportWord = async () => {
     if (isExportingWord) return;
 
@@ -333,9 +286,7 @@ export default function Editor() {
     } catch (error) {
       console.error("Word export failed:", error);
 
-      window.alert(
-        "Unable to export your resume as Word. Please try again.",
-      );
+      window.alert("Unable to export your resume as Word. Please try again.");
     } finally {
       setIsExportingWord(false);
     }
@@ -350,7 +301,6 @@ export default function Editor() {
         />
       )}
 
-      {/* Header */}
       <header className="editor-no-print sticky top-0 z-30 border-b border-[#E9E4D9] bg-white">
         <div className="mx-auto flex max-w-[1500px] flex-wrap items-center justify-between gap-3 px-3 py-3 sm:px-5 sm:py-4 lg:px-8">
           <div className="flex items-center gap-4">
@@ -372,8 +322,7 @@ export default function Editor() {
             <button
               type="button"
               onClick={() => setShowPreview(!showPreview)}
-              className="inline-flex items-center gap-2 border border-[#E5E1DA] px-3 py-2 text-xs font-semibold text-[#263B55] hover:bg-white lg:hidden"
-            >
+              className="inline-flex items-center gap-2 border border-[#E5E1DA] px-3 py-2 text-xs font-semibold text-[#263B55] hover:bg-white lg:hidden">
               <Eye size={15} />
               {showPreview ? "Hide Preview" : "Show Preview"}
             </button>
@@ -382,8 +331,7 @@ export default function Editor() {
               type="button"
               onClick={requestExportWord}
               disabled={isExporting || isExportingWord}
-              className="inline-flex items-center gap-2 border border-[#E9E4D9] bg-white px-3 py-2.5 text-xs font-semibold text-[#263B55] transition hover:bg-[#F7F4EF] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
-            >
+              className="inline-flex items-center gap-2 border border-[#E9E4D9] bg-white px-3 py-2.5 text-xs font-semibold text-[#263B55] transition hover:bg-[#F7F4EF] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4">
               <Download size={15} />
               {isExportingWord ? "Generating..." : "Word"}
             </button>
@@ -392,8 +340,7 @@ export default function Editor() {
               type="button"
               onClick={requestExportPDF}
               disabled={isExporting || isExportingWord}
-              className="inline-flex items-center gap-2 bg-[#B42335] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#941C2C] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4"
-            >
+              className="inline-flex items-center gap-2 bg-[#B42335] px-3 py-2.5 text-xs font-semibold text-white transition hover:bg-[#941C2C] disabled:cursor-not-allowed disabled:opacity-60 sm:px-4">
               <Download size={15} />
               {isExporting ? "Generating..." : "PDF"}
             </button>
@@ -402,8 +349,6 @@ export default function Editor() {
       </header>
 
       <main className="mx-auto grid w-full max-w-[1500px] grid-cols-1 gap-6 px-3 py-5 sm:gap-8 sm:px-5 sm:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(450px,0.95fr)] lg:px-8">
-
-        {/* Editor Form */}
         <div className="editor-no-print min-w-0">
           <div className="mb-7">
             <h1 className="mt-2 text-2xl font-bold tracking-tight text-[#17243A] sm:text-3xl">
@@ -416,7 +361,6 @@ export default function Editor() {
             </p>
           </div>
 
-          {/* Completion */}
           <div className="mb-7 border border-[#E9E4D9] bg-white p-4">
             <div className="flex items-center justify-between">
               <div>
@@ -429,9 +373,7 @@ export default function Editor() {
                 </p>
               </div>
 
-              <p className="text-lg font-bold text-[#B42335]">
-                {completion}%
-              </p>
+              <p className="text-lg font-bold text-[#B42335]">{completion}%</p>
             </div>
 
             <div className="mt-3 h-1.5 bg-[#F0EDE7]">
@@ -442,7 +384,6 @@ export default function Editor() {
             </div>
           </div>
 
-          {/* Paper and font settings */}
           <div className="mb-7 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <PaperSizeSelector
               value={selectedPaperId}
@@ -456,16 +397,13 @@ export default function Editor() {
 
               <button
                 type="button"
-                onClick={() =>
-                  setIsFontDropdownOpen((previous) => !previous)
-                }
+                onClick={() => setIsFontDropdownOpen((previous) => !previous)}
                 aria-expanded={isFontDropdownOpen}
                 className="flex w-full items-center justify-between border border-[#E9E4D9] bg-white px-3 py-3 text-sm text-[#263B55] transition hover:border-[#B42335] focus:border-[#B42335] focus:outline-none"
               >
                 <span>
-                  {fontSizeOptions.find(
-                    (option) => option.value === fontScale,
-                  )?.label ?? "Small"}
+                  {fontSizeOptions.find((option) => option.value === fontScale)
+                    ?.label ?? "Small"}
                 </span>
 
                 <ChevronDown
@@ -479,8 +417,7 @@ export default function Editor() {
               {isFontDropdownOpen && (
                 <div className="absolute left-0 right-0 top-full z-50 mt-2 border border-[#E9E4D9] bg-white p-1 shadow-lg">
                   {fontSizeOptions.map((option) => {
-                    const isSelected =
-                      fontScale === option.value;
+                    const isSelected = fontScale === option.value;
 
                     return (
                       <button
@@ -501,10 +438,7 @@ export default function Editor() {
                         </span>
 
                         {isSelected && (
-                          <Check
-                            size={17}
-                            className="text-[#B42335]"
-                          />
+                          <Check size={17} className="text-[#B42335]" />
                         )}
                       </button>
                     );
@@ -518,7 +452,6 @@ export default function Editor() {
             </div>
           </div>
 
-          {/* Resume sections */}
           <PersonalInformation
             personal={data.personal}
             updatePersonal={updatePersonal}
@@ -592,7 +525,6 @@ export default function Editor() {
             removeEntry={removeEntry}
           />
 
-          {/* Bottom actions */}
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#E9E4D9] pt-6">
             <button
               type="button"
@@ -611,9 +543,7 @@ export default function Editor() {
                 className="inline-flex items-center gap-2 border border-[#E9E4D9] bg-white px-4 py-3 text-xs font-semibold text-[#263B55] hover:bg-[#F7F4EF] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Download size={15} />
-                {isExportingWord
-                  ? "Generating Word..."
-                  : "Download Word"}
+                {isExportingWord ? "Generating Word..." : "Download Word"}
               </button>
 
               <button
@@ -623,15 +553,12 @@ export default function Editor() {
                 className="inline-flex items-center gap-2 bg-[#B42335] px-5 py-3 text-xs font-semibold text-white hover:bg-[#941C2C] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Download size={15} />
-                {isExporting
-                  ? "Generating..."
-                  : "Download Resume PDF"}
+                {isExporting ? "Generating..." : "Download Resume PDF"}
               </button>
             </div>
           </div>
         </div>
 
-        {/* Live Preview */}
         <aside
           className={`min-w-0 ${
             showPreview ? "block" : "hidden"
@@ -671,7 +598,6 @@ export default function Editor() {
             </div>
           </div>
 
-          {/* Preview canvas */}
           <div
             ref={previewContainerRef}
             className="w-full overflow-x-auto overflow-y-hidden rounded-sm border border-[#E9E4D9] bg-[#F3F1ED] p-2 pb-6 sm:p-4"

@@ -47,8 +47,7 @@ export default function FAQSection() {
     <section
       id="features"
       className="relative scroll-mt-20 overflow-hidden bg-white py-24 md:py-28"
-      style={gridBackground}
-    >
+      style={gridBackground}>
       <div className="relative mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 md:grid-cols-[0.85fr_1.15fr] md:gap-16 lg:px-12">
         <Reveal>
           <div>

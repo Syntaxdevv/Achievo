@@ -1,4 +1,3 @@
-
 import type { ResumeStyle } from "../../../types/resume";
 
 type SkillsSectionProps = {
